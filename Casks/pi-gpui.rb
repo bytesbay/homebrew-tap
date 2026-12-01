@@ -1,6 +1,6 @@
 cask "pi-gpui" do
-  version "0.2.13"
-  sha256 "257aca9912df314e4a1f8eaa69e30b1beff6dd16b9c59824422296cfb537eed2"
+  version "0.2.14"
+  sha256 "b8909b4b0ac6d24a9d20954c6edc3d54577d27d817a57343f176744ebf676eac"
 
   url "https://github.com/bytesbay/pi-gpui/releases/download/v#{version}/Pi-GPUI-#{version}-aarch64.zip"
   name "Pi GPUI"
