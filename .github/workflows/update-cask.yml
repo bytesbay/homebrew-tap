@@ -20,16 +20,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tag=$(gh release view --repo bytesbay/pi-gpui --json tagName -q .tagName)
-          version=${tag#v}
-          current=$(sed -n 's/^  version "\(.*\)"/\1/p' Casks/pi-gpui.rb)
-          if [ "$version" = "$current" ]; then
-            echo "Already at $version"
+          script/update-cask.sh
+          if git diff --quiet; then
             exit 0
           fi
-          url="https://github.com/bytesbay/pi-gpui/releases/download/$tag/Pi-GPUI-$version-aarch64.zip"
-          sha=$(curl -fsSL "$url" | sha256sum | cut -d' ' -f1)
-          sed -i "s/^  version \".*\"/  version \"$version\"/; s/^  sha256 \".*\"/  sha256 \"$sha\"/" Casks/pi-gpui.rb
+          version=$(sed -n 's/^  version "\(.*\)"/\1/p' Casks/pi-gpui.rb)
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -am "pi-gpui $version"
