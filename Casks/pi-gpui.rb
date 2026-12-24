@@ -1,9 +1,9 @@
 cask "pi-gpui" do
   arch arm: "aarch64", intel: "x86_64"
 
-  version "0.3.0"
-  sha256 arm:   "2e2581e1effee50952efc16826852c7b5cda21285868a1a786564e4fee64fba2",
-         intel: "53c38e63d66314a69b5118fe12beee413462982698ff189ed681e0efab469129"
+  version "0.3.1"
+  sha256 arm:   "08d1c14c6892571cef1c26914ca330a54d5ef4ecbb8fe842c912f9ed2ba05485",
+         intel: "875331340e112de4c59026d9c56a18585baf985da9004892ac8893a09f80100e"
 
   url "https://github.com/bytesbay/pi-gpui/releases/download/v#{version}/Pi-GPUI-#{version}-#{arch}.zip"
   name "Pi GPUI"
